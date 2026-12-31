@@ -96,10 +96,3 @@ target_link_libraries(trt_zero_copy_core PUBLIC
     ${TENSORRT_ONNXPARSER_LIBRARY}
     ${TENSORRT_PLUGIN_LIBRARY}
 )
-
-add_executable(tensorrt_engine_runner src/main.cpp)
-target_link_libraries(tensorrt_engine_runner PRIVATE trt_zero_copy_core)
-set_target_properties(tensorrt_engine_runner PROPERTIES
-    BUILD_RPATH "${TENSORRT_LIB_DIR};${CUDAToolkit_LIBRARY_DIR}"
-    INSTALL_RPATH "${TENSORRT_LIB_DIR};${CUDAToolkit_LIBRARY_DIR}"
-)

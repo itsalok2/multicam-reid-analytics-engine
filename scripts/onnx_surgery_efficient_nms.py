@@ -14,7 +14,7 @@ detection_classes = gs.Variable(name="detection_classes", dtype=np.int32)
 
 nms_attrs = {
     'plugin_version': '1',
-    'score_threshold': 0.25,
+    'score_threshold': 0.1,
     "iou_threshold": 0.45,
     "max_output_boxes": 300,
     "background_class": -1,
@@ -33,5 +33,5 @@ nms_node = gs.Node(
 graph.nodes.append(nms_node)
 graph.outputs = [num_detections,detection_boxes,detection_scores,detection_classes]
 graph.cleanup().toposort()
-onnx.save(gs.export_onnx(graph), str(ONNX_DIR / "yolov8n_efficient_nms.onnx"))
-print("[+] Saved final EfficientNMS_TRT ONNX graph!")
+onnx.save(gs.export_onnx(graph), str(ONNX_DIR / "yolov8n_efficient_nms_t010.onnx"))
+print("[+] Saved yolov8n_efficient_nms_t010.onnx (score_threshold=0.1)")

@@ -16,7 +16,7 @@ struct EngineBuildConfig {
   size_t workspace_size_bytes{1ULL << 30}; // 1gb
 
   std::string input_tensor_name{"images"};
-  int min_batch{1}, opt_batch{1}, max_batch{4};
+  int min_batch{1}, opt_batch{4}, max_batch{16};
   int input_channels{3}, input_height{640}, input_width{640};
 };
 
