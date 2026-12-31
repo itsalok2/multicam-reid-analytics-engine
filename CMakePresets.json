@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "auto",
+      "displayName": "Auto-Detect GPU, CUDA & TensorRT",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "rtx3050",
+      "displayName": "RTX 3050 Laptop (Debian 13 / GCC 13 / TRT 10)",
+      "inherits": "auto",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-13",
+        "CMAKE_CXX_COMPILER": "g++-13",
+        "CMAKE_CUDA_ARCHITECTURES": "86",
+        "TENSORRT_DIR": "/opt/tensorrt"
+      }
+    },
+    {
+      "name": "rtx4050",
+      "displayName": "RTX 4050 Laptop (WSL2 Ubuntu / Conda CUDA 13 / TRT 11)",
+      "inherits": "auto",
+      "cacheVariables": {
+        "CMAKE_CUDA_ARCHITECTURES": "89"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "auto", "configurePreset": "auto" },
+    { "name": "rtx3050", "configurePreset": "rtx3050" },
+    { "name": "rtx4050", "configurePreset": "rtx4050" }
+  ]
+}
