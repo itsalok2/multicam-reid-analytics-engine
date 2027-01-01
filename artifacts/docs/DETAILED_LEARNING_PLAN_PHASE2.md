@@ -15,6 +15,24 @@ Every step uses a compact structure:
 
 ---
 
+## Big Picture — What You Are Building
+
+A real-time, C++/CUDA **Multi-Camera AI Video Analytics Engine** running on a single 6 GB GPU:
+* **Multi-camera ingest:** 4–10 live H.265 RTSP feeds decoded on hardware NVDEC directly into GPU VRAM (zero CPU pixel copies).
+* **End-to-end demo:** A person enters **Cam 1** → gets **Global ID #42** → steps into a monitored zone → a live **dwell timer** starts, a **JSON alert** pushes instantly over WebSocket to a browser dashboard, and a **KDE heatmap** tracks hotspots. When they leave Cam 1 and appear in **Cam 2** (non-overlapping) seconds later, Re-ID recognizes them and **keeps Global ID #42**.
+* **Outputs:** Tiled annotated RTSP video (NVENC) for human viewing + live WebSocket JSON events for dashboards/alerts/downstream agents.
+
+| Week | Steps | What You Build | Core Outcome |
+| :--- | :---: | :--- | :--- |
+| **Bridge** | **0** | Phase 1 fixes (NMS `0.1`, `max_batch=16`, NV12 CUDA kernel) | Prepares detector & preprocess for multi-cam NVDEC + ByteTrack |
+| **Week 5** | **1–4** | Camera Farm + GStreamer/DeepStream + 8-D Eigen Kalman Filter | Live RTSP ingest + Kalman box prediction on skipped frames (`interval=3` → 4× GPU speedup) |
+| **Week 6** | **5–7** | Vendored `lapjv` + ByteTrack + Camera Motion Comp (CMC) + BoT-SORT | Occlusion- and camera-motion-resistant tracking, benchmarked on MOT17 (HOTA/IDF1/MOTA) |
+| **Week 7** | **8–11** | OSNet Re-ID + Vector Gallery (Eigen vs. FAISS) + Global ID Manager | 512-D GPU crop embeddings + cross-camera Global ID hand-off with travel-time rules |
+| **Week 8** | **12–14** | Zones, Line Crossing, Dwell, KDE Heatmaps + WebSocket & RTSP Out | Business event engine, live JSON streaming, and NVENC annotated video |
+| **Wrap-up** | **15** | Nsight Profiling, 1→10 Stream Scaling & 2-Hour Soak Test | Bottleneck analysis, disconnect resilience, zero leaks, and portfolio demo |
+
+---
+
 ## Part I — Orientation (Read First)
 
 ### I.1 What You Already Have From Phase 1 (Reused in Phase 2)
